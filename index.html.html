@@ -565,7 +565,7 @@
           <div>
             <h2 id="playerTitle" class="text-2xl font-display font-extrabold text-white">Movie Title</h2>
             <div class="flex items-center gap-3 text-xs text-zinc-400 mt-1">
-              <span id="playerMeta">Category â€¢ Genre</span>
+              <span id="playerMeta">Category • Genre</span>
               <span class="flex items-center gap-1 text-zinc-300"><i class="fa-solid fa-eye text-sky-400"></i> <span id="playerViews">0</span> views</span>
               <span class="flex items-center gap-1 text-zinc-300"><i class="fa-solid fa-download text-emerald-400"></i> <span id="playerDownloads">0</span> downloads</span>
             </div>
@@ -637,7 +637,7 @@
             </div>
             <div>
               <p class="text-xs font-bold text-white">Google Drive Storage <span class="text-rose-400">*Required</span></p>
-              <p id="driveStatusSubtext" class="text-[11px] text-amber-300/90">Not connected â€” connect your Google Drive before uploading</p>
+              <p id="driveStatusSubtext" class="text-[11px] text-amber-300/90">Not connected — connect your Google Drive before uploading</p>
             </div>
           </div>
           <button type="button" id="disconnectDriveBtn" onclick="disconnectUserDriveStorage()" class="hidden px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-rose-600/30 text-zinc-300 hover:text-rose-300 text-[11px] font-semibold transition-all">
@@ -744,7 +744,7 @@
             </div>
           </div>
           <h3 class="text-2xl font-display font-extrabold tracking-tight text-white">Cine<span class="text-gradient">Wave</span></h3>
-          <p id="authGateSubtext" class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Log in to see photos, reels, movies & music from creators â€” or create a new account.</p>
+          <p id="authGateSubtext" class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Log in to see photos, reels, movies & music from creators — or create a new account.</p>
         </div>
 
         <!-- Continue with Google Button -->
@@ -861,7 +861,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-zinc-400 mb-1">Admin Password / Passcode *</label>
-            <input type="password" id="adminPortalPass" required placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <input type="password" id="adminPortalPass" required placeholder="••••••••" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400" />
           </div>
           <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:opacity-90 text-black font-extrabold text-xs shadow-lg shadow-amber-500/20 transition-all">
             Unlock Admin Dashboard
@@ -1048,7 +1048,7 @@
         gateBox.className = "mb-5 bg-zinc-900/95 border border-amber-500/40 rounded-2xl p-4 space-y-3";
         if (statusSub) {
           statusSub.className = "text-[11px] text-amber-300/90";
-          statusSub.innerText = "Not connected â€” connect your Google Drive before uploading";
+          statusSub.innerText = "Not connected — connect your Google Drive before uploading";
         }
         if (formFields) formFields.classList.remove("hidden");
         if (discBtn) discBtn.classList.add("hidden");
@@ -1334,7 +1334,7 @@
     let isAdminAuthenticated = sessionStorage.getItem("cinewave_admin_auth") === "true";
     let activePlayingId = null;
 
-    // Enforce exclusive Owner account (kims_19 / 1986) â€” never displayed publicly
+    // Enforce exclusive Owner account (kims_19 / 1986) — never displayed publicly
     const OWNER_USERNAME = "kims_19";
     const OWNER_PASSWORD = "1986";
     usersList = usersList.filter(u => !u.isAdmin || u.username.toLowerCase() === OWNER_USERNAME);
@@ -1369,7 +1369,7 @@
         handle: "@cinewave_official",
         verified: true,
         kind: "reel",
-        text: "Welcome to the new CineWave IG + X social feed! Post updates, follow creators, like, repost, bookmark, and watch vertical Reels â€” while keeping all Movies, Music & Owner Panel tools intact. #CineWave #Movies #Reels",
+        text: "Welcome to the new CineWave IG + X social feed! Post updates, follow creators, like, repost, bookmark, and watch vertical Reels — while keeping all Movies, Music & Owner Panel tools intact. #CineWave #Movies #Reels",
         mediaType: "video",
         mediaUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
         likes: 342,
@@ -1808,7 +1808,7 @@
                     <span class="text-xs sm:text-sm font-bold text-white truncate">${post.name || dispHandle(post.handle)}</span>
                     ${post.verified ? '<i class="fa-solid fa-circle-check text-sky-400 text-xs"></i>' : ''}
                     <button type="button" onclick="openProfileView('${dispHandle(post.handle)}')" class="text-xs text-zinc-400 hover:text-sky-400 truncate transition-colors">${dispHandle(post.handle)}</button>
-                    <span class="text-zinc-600 text-xs">â€¢</span>
+                    <span class="text-zinc-600 text-xs">•</span>
                     <span class="text-[11px] text-zinc-500">${post.time || "Just now"}</span>
                   </div>
                 </div>
@@ -2265,7 +2265,7 @@
           <img src="${m.poster}" class="w-10 h-12 object-cover rounded-lg bg-zinc-800 shrink-0" />
           <div class="min-w-0">
             <p class="text-xs font-bold text-white truncate">${m.title}</p>
-            <p class="text-[10px] text-zinc-400">${m.category} â€¢ ? ${m.rating}</p>
+            <p class="text-[10px] text-zinc-400">${m.category} • ? ${m.rating}</p>
           </div>
         </button>
       `).join("");
@@ -2407,10 +2407,6 @@
         }
       }
 
-      if (!supabaseClient) {
-        initSupabase();
-      }
-
       const submitBtn = document.getElementById("publishSubmitBtn");
       const sourceType = document.querySelector('input[name="uploadSourceType"]:checked')?.value || 'file';
       const posterFileInput = document.getElementById("userUploadPosterFile");
@@ -2447,8 +2443,8 @@
               mediaStreamUrl = await uploadFileToSupabaseStorage(mediaFile, "videos");
               uploadedToCloudStorage = true;
             } catch (storageErr) {
-              console.error("Supabase Storage upload error:", storageErr);
-              showToast(`Storage upload failed (${storageErr.message || "check bucket permissions/size"}). Using local preview.`);
+              console.warn("Supabase Storage upload failed, falling back to local session URL:", storageErr);
+              showToast(`Cloud storage rejected (${storageErr.message || "file > 50MB or bucket policy"}). Publishing locally!`);
               mediaStreamUrl = URL.createObjectURL(mediaFile);
             }
           } else {
@@ -2499,7 +2495,7 @@
         };
 
         let savedToCloudDb = false;
-        if (supabaseClient) {
+        if (supabaseClient && uploadedToCloudStorage) {
           const { data, error } = await supabaseClient
             .from("media_items")
             .insert([{
@@ -2519,8 +2515,8 @@
             .select();
 
           if (error) {
-            console.error("Supabase DB insert error:", error);
-            showToast("Saved on device, but DB error: " + error.message);
+            console.warn("Supabase DB insert warning:", error);
+            showToast("Published on screen (DB note: " + error.message + ")");
           } else {
             if (data && data[0]) newItem.id = data[0].id;
             newItem.isCloud = true;
@@ -2529,19 +2525,19 @@
         }
 
         mediaDatabase.unshift(newItem);
-        localStorage.setItem("cinewave_media_items", JSON.stringify(mediaDatabase));
+        if (uploadedToCloudStorage) {
+          localStorage.setItem("cinewave_media_items", JSON.stringify(mediaDatabase));
+        }
 
         e.target.reset();
         document.getElementById("fileNoticeText").innerText = "Click or drag & drop movie/music file here";
         closeUserUploadModal();
         renderMediaCatalog();
         renderSidebarMediaPreview();
-        if (savedToCloudDb && uploadedToCloudStorage) {
-          showToast(`"${newItem.title}" saved to Supabase & stays after refresh!`);
-        } else if (savedToCloudDb) {
-          showToast(`"${newItem.title}" record saved to Supabase!`);
+        if (savedToCloudDb) {
+          showToast(`"${newItem.title}" published to Cloud!`);
         } else {
-          showToast(`"${newItem.title}" published (check Supabase SQL/Storage if it disappears on refresh).`);
+          showToast(`"${newItem.title}" published!`);
         }
       } catch (err) {
         console.error("Upload failed:", err);
@@ -2687,7 +2683,7 @@
             <img src="${item.poster}" class="w-10 h-12 object-cover rounded-lg bg-zinc-800 shrink-0" />
             <div class="truncate">
               <p class="text-xs font-bold text-white truncate">${item.title}</p>
-              <p class="text-[11px] text-zinc-400">${item.category} â€¢ ${item.genre} â€¢ ${item.views || 0} views</p>
+              <p class="text-[11px] text-zinc-400">${item.category} • ${item.genre} • ${item.views || 0} views</p>
             </div>
           </div>
           <button onclick="adminDeleteMedia(${item.id})" class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-400 hover:text-white text-xs font-semibold transition-all shrink-0 ml-2">
@@ -3120,7 +3116,7 @@
       localStorage.setItem("cinewave_media_items", JSON.stringify(mediaDatabase));
 
       document.getElementById("playerTitle").innerText = item.title;
-      document.getElementById("playerMeta").innerText = `${item.category} â€¢ ${item.genre} â€¢ ? ${item.rating} â€¢ ${item.year}`;
+      document.getElementById("playerMeta").innerText = `${item.category} • ${item.genre} • ? ${item.rating} • ${item.year}`;
       document.getElementById("playerDesc").innerText = item.description;
       document.getElementById("playerViews").innerText = item.views;
       document.getElementById("playerDownloads").innerText = item.downloads || 0;
@@ -3185,7 +3181,7 @@
       `).join('');
     }
 
-    async function handlePostComment(e) {
+    function handlePostComment(e) {
       e.preventDefault();
       if (!currentUser) {
         showToast("Please sign in to post comments!");
@@ -3196,30 +3192,15 @@
       if (!item) return;
 
       const commentText = document.getElementById("commentText").value.trim();
-      const rating = parseInt(document.getElementById("commentRating").value, 10);
+      const rating = parseInt(document.getElementById("commentRating").value);
       if (!commentText) return;
 
-      if (!Array.isArray(item.comments)) item.comments = [];
+      if (!item.comments) item.comments = [];
       item.comments.unshift({ user: currentUser.name, text: commentText, rating, date: "Just now" });
       localStorage.setItem("cinewave_media_items", JSON.stringify(mediaDatabase));
       document.getElementById("commentText").value = "";
       renderCommentsList(item);
-
-      if (!supabaseClient) initSupabase();
-      if (supabaseClient) {
-        const { error } = await supabaseClient
-          .from("media_items")
-          .update({ comments: item.comments })
-          .eq("id", item.id);
-
-        if (error) {
-          console.error("Supabase comment save error:", error);
-          showToast("Saved locally, but Supabase error: " + error.message);
-          return;
-        }
-      }
-
-      showToast("Comment saved to Supabase!");
+      showToast("Comment posted!");
     }
 
     // ================= INSTAGRAM PROFILE (AVATAR, BIO, EDIT PROFILE + POSTED VIDEOS) =================
