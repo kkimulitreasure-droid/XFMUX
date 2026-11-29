@@ -273,7 +273,7 @@
                 <div class="flex items-center gap-2 text-sky-400 text-xs">
                   <button type="button" onclick="document.getElementById('socialFileInput').click()" class="hover:bg-sky-500/10 px-2 py-1 rounded-lg"><i class="fa-regular fa-image mr-1"></i>Media</button>
                   <button type="button" onclick="appendToComposer(' #CineWave')" class="hover:bg-sky-500/10 px-2 py-1 rounded-lg"><i class="fa-solid fa-hashtag mr-1"></i>Tag</button>
-                  <button type="button" onclick="appendToComposer(' ??')" class="hover:bg-sky-500/10 px-2 py-1 rounded-lg">??</button>
+                  <button type="button" onclick="appendToComposer(' 🔥')" class="hover:bg-sky-500/10 px-2 py-1 rounded-lg">🔥</button>
                 </div>
                 <button type="submit" id="socialPostSubmitBtn" class="px-5 py-1.5 rounded-full x-btn text-white font-extrabold text-xs shadow transition-all">
                   Post
@@ -450,7 +450,7 @@
             <!-- Bio Display -->
             <div id="igBioDisplayBox" class="space-y-1">
               <p id="igProfileBioText" class="text-xs sm:text-sm text-zinc-200 whitespace-pre-line leading-relaxed">
-                ?? Movie & music lover on CineWave. Sharing clips, reels & reviews!
+                🎬 Movie & music lover on CineWave. Sharing clips, reels & reviews!
               </p>
               <div class="flex items-center justify-center sm:justify-start gap-4 flex-wrap text-xs">
                 <span id="igProfileLocationText" class="hidden text-zinc-400"></span>
@@ -595,11 +595,11 @@
             <div class="flex items-center gap-2 mb-3">
               <span class="text-xs font-semibold text-zinc-400">Rating:</span>
               <select id="commentRating" class="bg-zinc-950 text-amber-400 font-bold border border-zinc-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none">
-                <option value="5">????? 5 Stars</option>
-                <option value="4">???? 4 Stars</option>
-                <option value="3">??? 3 Stars</option>
-                <option value="2">?? 2 Stars</option>
-                <option value="1">? 1 Star</option>
+                <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                <option value="4">⭐⭐⭐⭐ 4 Stars</option>
+                <option value="3">⭐⭐⭐ 3 Stars</option>
+                <option value="2">⭐⭐ 2 Stars</option>
+                <option value="1">⭐ 1 Star</option>
               </select>
             </div>
             <textarea id="commentText" rows="2" required placeholder="Write your review..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-500 mb-3"></textarea>
@@ -727,7 +727,7 @@
     </div>
   </div>
 
-  <!-- ================= INSTAGRAM-STYLE AUTH WALL (GOOGLE + EMAIL LOGIN / SIGN UP) ================= -->
+  <!-- ================= INSTAGRAM-STYLE AUTH WALL (GOOGLE + SUPABASE EMAIL LOGIN / SIGN UP) ================= -->
   <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
     <div class="relative w-full max-w-sm my-auto space-y-3">
       <!-- Main IG-Style Card -->
@@ -766,7 +766,7 @@
           </div>
           <input type="email" id="googleEmailInput" required placeholder="yourname@gmail.com" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500" />
           <input type="text" id="googleNameInput" required placeholder="Your Full Name" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500" />
-          <button type="submit" class="w-full py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs transition-all">
+          <button type="submit" id="googleSubmitBtn" class="w-full py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs transition-all">
             Continue as Google User
           </button>
         </form>
@@ -778,7 +778,7 @@
           <div class="h-px bg-zinc-800 flex-1"></div>
         </div>
 
-        <!-- SIGN IN FORM (DEFAULT INSTAGRAM STYLE) -->
+        <!-- SIGN IN FORM (SUPABASE + LOCAL FALLBACK) -->
         <form id="signInForm" onsubmit="handleSignInSubmit(event)" class="space-y-3">
           <div>
             <input type="text" id="signInUsername" required placeholder="Email address or username" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-500" />
@@ -786,12 +786,12 @@
           <div>
             <input type="password" id="signInPassword" required placeholder="Password" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-500" />
           </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs shadow-lg transition-all">
+          <button type="submit" id="signInSubmitBtn" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs shadow-lg transition-all">
             Log In
           </button>
         </form>
 
-        <!-- SIGN UP FORM (EMAIL + USERNAME + PASSWORD) -->
+        <!-- SIGN UP FORM (SUPABASE AUTH + PUBLIC.PROFILES) -->
         <form id="signUpForm" onsubmit="handleSignUpSubmit(event)" class="space-y-3 hidden">
           <div>
             <input type="email" id="signUpEmail" required placeholder="Email address (e.g. you@example.com)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-500" />
@@ -803,9 +803,9 @@
             <input type="text" id="signUpUsername" required placeholder="Username" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-500" />
           </div>
           <div>
-            <input type="password" id="signUpPassword" required placeholder="Create Password" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-500" />
+            <input type="password" id="signUpPassword" required minlength="6" placeholder="Create Password (min 6 chars)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-500" />
           </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl ig-btn text-white font-bold text-xs shadow-lg transition-all">
+          <button type="submit" id="signUpSubmitBtn" class="w-full py-2.5 rounded-xl ig-btn text-white font-bold text-xs shadow-lg transition-all">
             Sign Up with Email
           </button>
         </form>
@@ -936,11 +936,11 @@
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <i class="fa-solid fa-database text-emerald-400"></i>
-                <span class="text-xs font-bold text-white">Supabase Cloud Connection (Real Device File Uploads)</span>
+                <span class="text-xs font-bold text-white">Supabase Cloud Connection (Auth, Profiles & Media Uploads)</span>
               </div>
               <span id="supabaseStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-bold">Not Connected</span>
             </div>
-            <p class="text-[11px] text-zinc-400">Connect your Supabase project so movies & music uploaded from your device are stored in the cloud for all visitors.</p>
+            <p class="text-[11px] text-zinc-400">Connect your Supabase project so user accounts, profiles, and uploaded movies/music are stored in the cloud.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Supabase Project URL</label>
@@ -1104,6 +1104,8 @@
     if (!siteSettings.supabaseBucket || siteSettings.supabaseBucket === "media") siteSettings.supabaseBucket = HARDCODED_SUPABASE_BUCKET;
 
     let supabaseClient = null;
+    let authListenerAttached = false;
+
     function initSupabase() {
       const url = (siteSettings.supabaseUrl || "").trim().replace(/\/rest\/v1\/?$/i, "");
       const key = (siteSettings.supabaseKey || "").trim();
@@ -1115,6 +1117,7 @@
             badge.innerText = "Connected";
             badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold";
           }
+          attachSupabaseAuthListener();
           return true;
         } catch (err) {
           console.error("Supabase init error:", err);
@@ -1124,6 +1127,206 @@
       if (badge) {
         badge.innerText = "Not Connected";
         badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-bold";
+      }
+      return false;
+    }
+
+    // --- SUPABASE AUTH & PUBLIC.PROFILES HELPERS ---
+    function deriveSafeUsername(rawCandidate, email) {
+      let base = (rawCandidate || (email ? email.split("@")[0] : "user"))
+        .trim()
+        .replace(/^@+/, "")
+        .replace(/[^a-zA-Z0-9._]/g, "_") || "user";
+      if (base.toLowerCase() === OWNER_USERNAME) {
+        base = `${base}_user`;
+      }
+      return base;
+    }
+
+    async function upsertUserProfileToSupabase(profileObj) {
+      if (!supabaseClient || !profileObj || !profileObj.id) return false;
+      try {
+        const payload = {
+          id: profileObj.id,
+          email: profileObj.email || "",
+          full_name: profileObj.full_name || "",
+          username: profileObj.username || "",
+          role: profileObj.role || "customer",
+          bio: profileObj.bio || "",
+          avatar_url: profileObj.avatar_url || "",
+          website: profileObj.website || "",
+          location: profileObj.location || "",
+          category: profileObj.category || ""
+        };
+        const { error } = await supabaseClient
+          .from("profiles")
+          .upsert([payload], { onConflict: "id" });
+
+        if (error) {
+          // Fallback if optional extended columns (website/location/category/username) are not yet added in SQL
+          const minimalPayload = {
+            id: profileObj.id,
+            email: profileObj.email || "",
+            full_name: profileObj.full_name || "",
+            role: profileObj.role || "customer"
+          };
+          const retry = await supabaseClient
+            .from("profiles")
+            .upsert([minimalPayload], { onConflict: "id" });
+          if (retry.error) {
+            console.warn("Supabase profiles upsert warning:", retry.error.message);
+            return false;
+          }
+        }
+        return true;
+      } catch (err) {
+        console.warn("Supabase profiles upsert error:", err);
+        return false;
+      }
+    }
+
+    async function fetchUserProfileFromSupabase(supaUser) {
+      if (!supabaseClient || !supaUser) return null;
+      try {
+        const { data, error } = await supabaseClient
+          .from("profiles")
+          .select("*")
+          .eq("id", supaUser.id)
+          .single();
+
+        if (!error && data) {
+          return data;
+        }
+      } catch (err) {
+        console.warn("Supabase fetch profile note:", err);
+      }
+      return null;
+    }
+
+    async function hydrateSessionFromSupabaseUser(supaUser) {
+      if (!supaUser) return null;
+      const meta = supaUser.user_metadata || {};
+      const dbProfile = await fetchUserProfileFromSupabase(supaUser);
+
+      const email = (supaUser.email || (dbProfile && dbProfile.email) || "").toLowerCase();
+      const rawUsername = deriveSafeUsername(
+        (dbProfile && dbProfile.username) || meta.username || meta.preferred_username,
+        email
+      );
+      const fullName =
+        (dbProfile && dbProfile.full_name) ||
+        meta.full_name ||
+        meta.name ||
+        rawUsername;
+      const role = (dbProfile && dbProfile.role) || meta.role || "customer";
+      const bio =
+        (dbProfile && dbProfile.bio) ||
+        `🎬 Hi, I'm ${fullName}! Streaming & sharing videos on CineWave.`;
+      const avatarUrl =
+        (dbProfile && dbProfile.avatar_url) ||
+        meta.avatar_url ||
+        meta.picture ||
+        "";
+      const website = (dbProfile && dbProfile.website) || "";
+      const location = (dbProfile && dbProfile.location) || "";
+      const category = (dbProfile && dbProfile.category) || "Creator";
+
+      const syncedUser = {
+        id: supaUser.id,
+        name: fullName,
+        username: rawUsername,
+        email,
+        role,
+        provider: (supaUser.app_metadata && supaUser.app_metadata.provider) || "supabase",
+        password: "",
+        isAdmin: false
+      };
+
+      // Sync local usersList cache
+      const existingIdx = usersList.findIndex(
+        u => !u.isAdmin && ((u.id && u.id === supaUser.id) || (email && u.email && u.email.toLowerCase() === email))
+      );
+      if (existingIdx > -1) {
+        usersList[existingIdx] = { ...usersList[existingIdx], ...syncedUser };
+      } else {
+        usersList.push(syncedUser);
+      }
+      localStorage.setItem("cinewave_registered_users", JSON.stringify(usersList));
+
+      // Sync local profileBios cache
+      const key = normHandle(rawUsername);
+      const localPrev = profileBios[key] || {};
+      profileBios[key] = {
+        name: fullName,
+        bio: bio || localPrev.bio || `🎬 Hi, I'm ${fullName}! Streaming & sharing videos on CineWave.`,
+        website: website || localPrev.website || "",
+        location: location || localPrev.location || "",
+        category: category || localPrev.category || "Creator",
+        avatarUrl: avatarUrl || localPrev.avatarUrl || ""
+      };
+      localStorage.setItem("cinewave_profile_bios", JSON.stringify(profileBios));
+
+      // Ensure row exists in public.profiles
+      await upsertUserProfileToSupabase({
+        id: supaUser.id,
+        email,
+        full_name: fullName,
+        username: rawUsername,
+        role,
+        bio: profileBios[key].bio,
+        avatar_url: profileBios[key].avatarUrl,
+        website: profileBios[key].website,
+        location: profileBios[key].location,
+        category: profileBios[key].category
+      });
+
+      currentUser = syncedUser;
+      isAdminAuthenticated = false;
+      localStorage.setItem("cinewave_user", JSON.stringify(currentUser));
+      sessionStorage.removeItem("cinewave_admin_auth");
+
+      isAuthMandatory = false;
+      document.getElementById("authModal")?.classList.add("hidden");
+      renderUserNav();
+      applySiteSettingsToUI();
+      renderSocialAll();
+      if (primaryMode === "profile") renderIGProfileView();
+
+      return syncedUser;
+    }
+
+    function attachSupabaseAuthListener() {
+      if (!supabaseClient || authListenerAttached) return;
+      authListenerAttached = true;
+
+      supabaseClient.auth.onAuthStateChange(async (event, session) => {
+        if (session && session.user) {
+          // Do not overwrite active private Owner session if Owner explicitly unlocked Owner Panel
+          if (isAdminAuthenticated && currentUser && currentUser.username && currentUser.username.toLowerCase() === OWNER_USERNAME) {
+            return;
+          }
+          await hydrateSessionFromSupabaseUser(session.user);
+        } else if (event === "SIGNED_OUT") {
+          if (!isAdminAuthenticated) {
+            currentUser = null;
+            localStorage.removeItem("cinewave_user");
+            renderUserNav();
+            applySiteSettingsToUI();
+          }
+        }
+      });
+    }
+
+    async function restoreSupabaseSession() {
+      if (!supabaseClient) return false;
+      try {
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (!error && data && data.session && data.session.user) {
+          await hydrateSessionFromSupabaseUser(data.session.user);
+          return true;
+        }
+      } catch (err) {
+        console.warn("Supabase getSession note:", err);
       }
       return false;
     }
@@ -1388,7 +1591,7 @@
         handle: "@scifi_vault",
         verified: true,
         kind: "reel",
-        text: "Wormhole sequence from Interstellar Odyssey is pure cinema. Drop your rating below ???? #SciFi #Cinema",
+        text: "Wormhole sequence from Interstellar Odyssey is pure cinema. Drop your rating below 🌌🎬 #SciFi #Cinema",
         mediaType: "video",
         mediaUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
         likes: 619,
@@ -1398,7 +1601,7 @@
         bookmarked: false,
         time: "3h ago",
         comments: [
-          { id: 2, author: "@alex_vfx", text: "10/10 visuals every single time ??", time: "2h ago" }
+          { id: 2, author: "@alex_vfx", text: "10/10 visuals every single time 🔥", time: "2h ago" }
         ]
       },
       {
@@ -1407,7 +1610,7 @@
         handle: "@synth_beats",
         verified: false,
         kind: "post",
-        text: "Streaming Cyberpunk Echoes tonight on CineWave Music. What track are you playing right now? ??? #Music #Synthwave",
+        text: "Streaming Cyberpunk Echoes tonight on CineWave Music. What track are you playing right now? 🎧✨ #Music #Synthwave",
         mediaType: "image",
         mediaUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80",
         likes: 215,
@@ -1490,7 +1693,6 @@
             updated = true;
           }
         } else if (post.mediaUrl && post.mediaUrl.startsWith("blob:")) {
-          // Clean up dead blob URLs from earlier sessions before persistence was added
           post.mediaUrl = "";
           post.mediaType = null;
           updated = true;
@@ -1542,6 +1744,10 @@
       toggleUploadSourceInput('file');
       syncSocialComposerIdentity();
       renderSocialAll();
+
+      // Restore active Supabase Auth session & public.profiles across refreshes
+      await restoreSupabaseSession();
+
       await hydratePersistedSocialMedia();
       await loadMediaFromSupabase();
       await loadSocialPostsFromSupabase();
@@ -1755,7 +1961,7 @@
     }
 
     function formatPostRichText(txt) {
-      const esc = (txt || "").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
+      const esc = (txt || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       return esc
         .replace(/(#[a-zA-Z0-9_]+)/g, `<button onclick="searchByTag('$1')" class="text-sky-400 hover:underline font-semibold">$1</button>`)
         .replace(/(@[a-zA-Z0-9_]+)/g, `<button onclick="toggleCreatorStoryFilter('$1')" class="text-sky-400 hover:underline font-semibold">$1</button>`);
@@ -1977,7 +2183,6 @@
           mediaType = fileObj.type.startsWith("video/") ? "video" : "image";
           let uploadedToCloud = false;
 
-          // 1) Try uploading to Supabase Storage first so it persists across devices & refreshes
           if (supabaseClient) {
             try {
               showToast(`Uploading ${mediaType} to cloud storage...`);
@@ -1988,7 +2193,6 @@
             }
           }
 
-          // 2) Always save a copy in browser IndexedDB if not in Supabase so page reloads never lose the video!
           if (!uploadedToCloud) {
             try {
               idbMediaKey = await saveBlobToIndexedDB(`post_${postId}`, fileObj);
@@ -2265,7 +2469,7 @@
           <img src="${m.poster}" class="w-10 h-12 object-cover rounded-lg bg-zinc-800 shrink-0" />
           <div class="min-w-0">
             <p class="text-xs font-bold text-white truncate">${m.title}</p>
-            <p class="text-[10px] text-zinc-400">${m.category} • ? ${m.rating}</p>
+            <p class="text-[10px] text-zinc-400">${m.category} • ⭐ ${m.rating}</p>
           </div>
         </button>
       `).join("");
@@ -2307,16 +2511,6 @@
       const commentsWrap = document.getElementById("commentsSectionWrapper");
       if (commentsWrap) {
         commentsWrap.classList.toggle("hidden", !siteSettings.allowComments);
-      }
-    }
-
-    function setupAdminCheckListener() {
-      const check = document.getElementById("signUpIsAdminCheck");
-      const field = document.getElementById("adminPasscodeField");
-      if (check && field) {
-        check.addEventListener("change", (e) => {
-          field.classList.toggle("hidden", !e.target.checked);
-        });
       }
     }
 
@@ -2664,6 +2858,7 @@
       const connected = initSupabase();
       applySiteSettingsToUI();
       if (connected) {
+        await restoreSupabaseSession();
         await loadMediaFromSupabase();
         await loadSocialPostsFromSupabase();
         showToast("Settings saved & Supabase Connected!");
@@ -2734,7 +2929,7 @@
       showToast("Admin session locked.");
     }
 
-    // --- USER NAVIGATION & AUTH (100% ORIGINAL INTACT) ---
+    // --- USER NAVIGATION & SUPABASE AUTH ---
     function renderUserNav() {
       const container = document.getElementById("user-nav-container");
       const adminBtn = document.getElementById("adminToggleBtn");
@@ -2807,7 +3002,23 @@
       }
     }
 
-    function openGoogleAccountPicker() {
+    async function openGoogleAccountPicker() {
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+              redirectTo: window.location.origin
+            }
+          });
+          if (!error && data && data.url) {
+            return;
+          }
+        } catch (err) {
+          console.warn("Supabase Google OAuth fallback to quick prompt:", err);
+        }
+      }
+
       const box = document.getElementById("googleQuickForm");
       if (!box) return;
       box.classList.toggle("hidden");
@@ -2816,7 +3027,7 @@
       }
     }
 
-    function handleGoogleSignInSubmit(e) {
+    async function handleGoogleSignInSubmit(e) {
       e.preventDefault();
       const email = document.getElementById("googleEmailInput").value.trim().toLowerCase();
       const fullName = document.getElementById("googleNameInput").value.trim();
@@ -2825,91 +3036,204 @@
         return;
       }
 
-      let existingUser = usersList.find(u => !u.isAdmin && u.email && u.email.toLowerCase() === email);
-      if (!existingUser) {
-        let baseHandle = email.split("@")[0].replace(/[^a-zA-Z0-9._]/g, "_") || "user";
-        if (baseHandle.toLowerCase() === OWNER_USERNAME) baseHandle = `${baseHandle}_g`;
-        let candidate = baseHandle;
-        let counter = 1;
-        while (usersList.some(u => u.username.toLowerCase() === candidate.toLowerCase())) {
-          candidate = `${baseHandle}${counter++}`;
-        }
-
-        existingUser = {
-          name: fullName || candidate,
-          username: candidate,
-          email,
-          provider: "google",
-          password: "",
-          isAdmin: false
-        };
-        usersList.push(existingUser);
-        localStorage.setItem("cinewave_registered_users", JSON.stringify(usersList));
-
-        const key = normHandle(candidate);
-        profileBios[key] = {
-          name: existingUser.name,
-          bio: `?? Hi, I'm ${existingUser.name}! Streaming & sharing videos on CineWave.`,
-          website: "",
-          location: "",
-          category: "Creator",
-          avatarUrl: ""
-        };
-        localStorage.setItem("cinewave_profile_bios", JSON.stringify(profileBios));
+      const btn = document.getElementById("googleSubmitBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Connecting...`;
       }
 
-      currentUser = existingUser;
-      isAdminAuthenticated = false;
-      localStorage.setItem("cinewave_user", JSON.stringify(currentUser));
-      sessionStorage.removeItem("cinewave_admin_auth");
+      try {
+        if (supabaseClient) {
+          try {
+            const { data, error } = await supabaseClient.auth.signInWithOAuth({
+              provider: "google",
+              options: {
+                redirectTo: window.location.origin
+              }
+            });
+            if (!error && data && data.url) {
+              return;
+            }
+          } catch (oauthErr) {
+            console.warn("Google OAuth redirect unavailable, completing local/profile sign-in:", oauthErr);
+          }
+        }
 
-      document.getElementById("googleQuickForm")?.classList.add("hidden");
-      isAuthMandatory = false;
-      closeAuthModal();
-      renderUserNav();
-      applySiteSettingsToUI();
-      renderSocialAll();
-      showToast(`Signed in with Google as ${currentUser.name} (@${currentUser.username})!`);
+        let existingUser = usersList.find(u => !u.isAdmin && u.email && u.email.toLowerCase() === email);
+        if (!existingUser) {
+          let baseHandle = deriveSafeUsername("", email);
+          let candidate = baseHandle;
+          let counter = 1;
+          while (usersList.some(u => u.username.toLowerCase() === candidate.toLowerCase())) {
+            candidate = `${baseHandle}${counter++}`;
+          }
+
+          existingUser = {
+            name: fullName || candidate,
+            username: candidate,
+            email,
+            role: "customer",
+            provider: "google",
+            password: "",
+            isAdmin: false
+          };
+          usersList.push(existingUser);
+          localStorage.setItem("cinewave_registered_users", JSON.stringify(usersList));
+
+          const key = normHandle(candidate);
+          profileBios[key] = {
+            name: existingUser.name,
+            bio: `🎬 Hi, I'm ${existingUser.name}! Streaming & sharing videos on CineWave.`,
+            website: "",
+            location: "",
+            category: "Creator",
+            avatarUrl: ""
+          };
+          localStorage.setItem("cinewave_profile_bios", JSON.stringify(profileBios));
+        }
+
+        currentUser = existingUser;
+        isAdminAuthenticated = false;
+        localStorage.setItem("cinewave_user", JSON.stringify(currentUser));
+        sessionStorage.removeItem("cinewave_admin_auth");
+
+        document.getElementById("googleQuickForm")?.classList.add("hidden");
+        isAuthMandatory = false;
+        closeAuthModal();
+        renderUserNav();
+        applySiteSettingsToUI();
+        renderSocialAll();
+        showToast(`Signed in with Google as ${currentUser.name} (@${currentUser.username})!`);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = "Continue as Google User";
+        }
+      }
     }
 
-    function handleSignInSubmit(e) {
+    async function handleSignInSubmit(e) {
       e.preventDefault();
       const identifier = document.getElementById("signInUsername").value.trim();
       const passVal = document.getElementById("signInPassword").value.trim();
 
+      // 1) Preserve private Owner login (kims_19 / 1986)
       const isOwnerLogin = identifier.toLowerCase() === OWNER_USERNAME && passVal === OWNER_PASSWORD;
-      const foundUser = isOwnerLogin
-        ? usersList.find(u => u.username.toLowerCase() === OWNER_USERNAME)
-        : usersList.find(u =>
-            !u.isAdmin &&
-            (u.username.toLowerCase() === identifier.toLowerCase() || (u.email && u.email.toLowerCase() === identifier.toLowerCase())) &&
-            u.password === passVal
-          );
+      if (isOwnerLogin) {
+        const foundOwner = usersList.find(u => u.username.toLowerCase() === OWNER_USERNAME) || {
+          name: "Site Owner",
+          username: OWNER_USERNAME,
+          password: OWNER_PASSWORD,
+          isAdmin: true
+        };
+        currentUser = foundOwner;
+        localStorage.setItem("cinewave_user", JSON.stringify(currentUser));
+        isAdminAuthenticated = true;
+        sessionStorage.setItem("cinewave_admin_auth", "true");
 
-      if (!foundUser) {
-        showToast("Incorrect email/username or password. Need an account? Sign up below!");
+        isAuthMandatory = false;
+        closeAuthModal();
+        renderUserNav();
+        applySiteSettingsToUI();
+        renderSocialAll();
+        showToast(`Welcome back, ${currentUser.name}! Owner Panel unlocked.`);
         return;
       }
 
-      currentUser = foundUser;
-      localStorage.setItem("cinewave_user", JSON.stringify(currentUser));
-      if (isOwnerLogin) {
-        isAdminAuthenticated = true;
-        sessionStorage.setItem("cinewave_admin_auth", "true");
-      } else {
-        isAdminAuthenticated = false;
-        sessionStorage.removeItem("cinewave_admin_auth");
+      const btn = document.getElementById("signInSubmitBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Logging in...`;
       }
 
-      isAuthMandatory = false;
-      closeAuthModal();
-      renderUserNav();
-      applySiteSettingsToUI();
-      renderSocialAll();
-      showToast(isOwnerLogin ? `Welcome back, ${currentUser.name}! Owner Panel unlocked.` : `Welcome back, ${currentUser.name}!`);
+      try {
+        // 2) Authenticate via Supabase Auth (resolving username -> email if user typed username)
+        if (supabaseClient) {
+          let loginEmail = identifier.includes("@") ? identifier.toLowerCase() : "";
+          if (!loginEmail) {
+            const cleanHandle = identifier.replace(/^@+/, "").toLowerCase();
+            const localMatch = usersList.find(
+              u => !u.isAdmin && u.username && u.username.toLowerCase() === cleanHandle && u.email
+            );
+            if (localMatch && localMatch.email) {
+              loginEmail = localMatch.email.toLowerCase();
+            } else {
+              try {
+                const { data: profRows } = await supabaseClient
+                  .from("profiles")
+                  .select("email, username")
+                  .ilike("username", cleanHandle)
+                  .limit(1);
+                if (profRows && profRows[0] && profRows[0].email) {
+                  loginEmail = profRows[0].email.toLowerCase();
+                }
+              } catch (lookupErr) {
+                console.warn("Username lookup note:", lookupErr);
+              }
+            }
+          }
+
+          if (loginEmail) {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+              email: loginEmail,
+              password: passVal
+            });
+
+            if (!error && data && data.user) {
+              const hydrated = await hydrateSessionFromSupabaseUser(data.user);
+              showToast(`Welcome back, ${hydrated ? hydrated.name : loginEmail}!`);
+              return;
+            } else if (error) {
+              // If user exists in Supabase Auth and password is wrong or unconfirmed, check local fallback before reporting error
+              const localFallbackUser = usersList.find(
+                u =>
+                  !u.isAdmin &&
+                  (u.username.toLowerCase() === identifier.replace(/^@+/, "").toLowerCase() ||
+                    (u.email && u.email.toLowerCase() === identifier.toLowerCase())) &&
+                  u.password === passVal
+              );
+              if (!localFallbackUser) {
+                showToast(`Login failed: ${error.message}`);
+                return;
+              }
+            }
+          }
+        }
+
+        // 3) Offline / Local fallback
+        const cleanId = identifier.replace(/^@+/, "").toLowerCase();
+        const foundUser = usersList.find(
+          u =>
+            !u.isAdmin &&
+            (u.username.toLowerCase() === cleanId || (u.email && u.email.toLowerCase() === identifier.toLowerCase())) &&
+            u.password === passVal
+        );
+
+        if (!foundUser) {
+          showToast("Incorrect email/username or password. Need an account? Sign up below!");
+          return;
+        }
+
+        currentUser = foundUser;
+        localStorage.setItem("cinewave_user", JSON.stringify(currentUser));
+        isAdminAuthenticated = false;
+        sessionStorage.removeItem("cinewave_admin_auth");
+
+        isAuthMandatory = false;
+        closeAuthModal();
+        renderUserNav();
+        applySiteSettingsToUI();
+        renderSocialAll();
+        showToast(`Welcome back, ${currentUser.name}!`);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = "Log In";
+        }
+      }
     }
 
-    function handleSignUpSubmit(e) {
+    async function handleSignUpSubmit(e) {
       e.preventDefault();
       const email = document.getElementById("signUpEmail").value.trim().toLowerCase();
       const name = document.getElementById("signUpFullName").value.trim();
@@ -2930,36 +3254,106 @@
         return;
       }
 
-      const newUser = { name, username: rawUsername, email, provider: "email", password, isAdmin: false };
-      usersList.push(newUser);
-      localStorage.setItem("cinewave_registered_users", JSON.stringify(usersList));
+      const btn = document.getElementById("signUpSubmitBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Creating Account...`;
+      }
 
-      // Initialize personal IG profile for the new user
-      const key = normHandle(rawUsername);
-      profileBios[key] = {
-        name,
-        bio: `?? Hi, I'm ${name}! Streaming & sharing videos on CineWave.`,
-        website: "",
-        location: "",
-        category: "Member",
-        avatarUrl: ""
-      };
-      localStorage.setItem("cinewave_profile_bios", JSON.stringify(profileBios));
+      try {
+        let supabaseUserId = null;
+        let emailConfirmationPending = false;
 
-      currentUser = newUser;
-      isAdminAuthenticated = false;
-      localStorage.setItem("cinewave_user", JSON.stringify(currentUser));
-      sessionStorage.removeItem("cinewave_admin_auth");
+        if (supabaseClient) {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                full_name: name,
+                username: rawUsername,
+                role: "customer"
+              }
+            }
+          });
 
-      isAuthMandatory = false;
-      closeAuthModal();
-      renderUserNav();
-      applySiteSettingsToUI();
-      renderSocialAll();
-      showToast(`Account & profile created for @${rawUsername}!`);
+          if (error) {
+            showToast(`Sign up failed: ${error.message}`);
+            return;
+          }
+
+          if (data && data.user) {
+            supabaseUserId = data.user.id;
+            emailConfirmationPending = !data.session;
+            await upsertUserProfileToSupabase({
+              id: data.user.id,
+              email,
+              full_name: name,
+              username: rawUsername,
+              role: "customer",
+              bio: `🎬 Hi, I'm ${name}! Streaming & sharing videos on CineWave.`,
+              avatar_url: ""
+            });
+          }
+        }
+
+        const newUser = {
+          id: supabaseUserId || undefined,
+          name,
+          username: rawUsername,
+          email,
+          role: "customer",
+          provider: "email",
+          password,
+          isAdmin: false
+        };
+        usersList.push(newUser);
+        localStorage.setItem("cinewave_registered_users", JSON.stringify(usersList));
+
+        // Initialize personal IG profile for the new user
+        const key = normHandle(rawUsername);
+        profileBios[key] = {
+          name,
+          bio: `🎬 Hi, I'm ${name}! Streaming & sharing videos on CineWave.`,
+          website: "",
+          location: "",
+          category: "Member",
+          avatarUrl: ""
+        };
+        localStorage.setItem("cinewave_profile_bios", JSON.stringify(profileBios));
+
+        currentUser = newUser;
+        isAdminAuthenticated = false;
+        localStorage.setItem("cinewave_user", JSON.stringify(currentUser));
+        sessionStorage.removeItem("cinewave_admin_auth");
+
+        isAuthMandatory = false;
+        closeAuthModal();
+        renderUserNav();
+        applySiteSettingsToUI();
+        renderSocialAll();
+
+        if (emailConfirmationPending) {
+          showToast(`Account saved to Supabase! Check ${email} to confirm your email.`);
+        } else {
+          showToast(`Account & profile created for @${rawUsername}!`);
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = "Sign Up with Email";
+        }
+      }
     }
 
-    function handleLogout() {
+    async function handleLogout() {
+      if (supabaseClient) {
+        try {
+          await supabaseClient.auth.signOut();
+        } catch (err) {
+          console.warn("Supabase signOut warning:", err);
+        }
+      }
       currentUser = null;
       isAdminAuthenticated = false;
       localStorage.removeItem("cinewave_user");
@@ -3116,7 +3510,7 @@
       localStorage.setItem("cinewave_media_items", JSON.stringify(mediaDatabase));
 
       document.getElementById("playerTitle").innerText = item.title;
-      document.getElementById("playerMeta").innerText = `${item.category} • ${item.genre} • ? ${item.rating} • ${item.year}`;
+      document.getElementById("playerMeta").innerText = `${item.category} • ${item.genre} • ⭐ ${item.rating} • ${item.year}`;
       document.getElementById("playerDesc").innerText = item.description;
       document.getElementById("playerViews").innerText = item.views;
       document.getElementById("playerDownloads").innerText = item.downloads || 0;
@@ -3173,7 +3567,7 @@
       container.innerHTML = comments.map(c => `
         <div class="bg-zinc-900 p-3 rounded-xl border border-zinc-800 flex flex-col gap-1">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-zinc-200">${c.user} <span class="text-amber-400 ml-1">${"?".repeat(c.rating)}</span></span>
+            <span class="font-bold text-zinc-200">${c.user} <span class="text-amber-400 ml-1">${"⭐".repeat(c.rating)}</span></span>
             <span class="text-[10px] text-zinc-500">${c.date}</span>
           </div>
           <p class="text-xs text-zinc-300 mt-1">${c.text}</p>
@@ -3203,7 +3597,7 @@
       showToast("Comment posted!");
     }
 
-    // ================= INSTAGRAM PROFILE (AVATAR, BIO, EDIT PROFILE + POSTED VIDEOS) =================
+    // ================= INSTAGRAM PROFILE (AVATAR, BIO, EDIT PROFILE + POSTED VIDEOS + SUPABASE SYNC) =================
     let profileBios = JSON.parse(localStorage.getItem("cinewave_profile_bios") || "{}");
     let activeProfileHandle = null;
     let activeProfileTab = "videos"; // 'videos' | 'posts' | 'saved'
@@ -3230,7 +3624,7 @@
       return {
         handle: dispHandle(handle),
         name: defaultName,
-        bio: saved.bio || "?? Movie & music lover on CineWave. Posting videos, reels & reviews!",
+        bio: saved.bio || "🎬 Movie & music lover on CineWave. Posting videos, reels & reviews!",
         website: saved.website || "",
         location: saved.location || "",
         category: saved.category || "",
@@ -3274,11 +3668,38 @@
       if (!input.files || !input.files[0]) return;
       const target = dispHandle(activeProfileHandle || getDefaultProfileHandle());
       if (!isOwnProfile(target)) return;
-      const dataUrl = await readImageAsDataURL(input.files[0]);
+      const file = input.files[0];
+      const dataUrl = await readImageAsDataURL(file);
+      let persistedAvatarUrl = dataUrl;
+
+      if (supabaseClient && currentUser && currentUser.id) {
+        try {
+          persistedAvatarUrl = await uploadFileToSupabaseStorage(file, "avatars");
+        } catch (err) {
+          console.warn("Supabase avatar upload fallback to data URL:", err);
+        }
+      }
+
       const key = normHandle(target);
       const existing = getProfileData(target);
-      profileBios[key] = { ...existing, avatarUrl: dataUrl };
+      profileBios[key] = { ...existing, avatarUrl: persistedAvatarUrl };
       localStorage.setItem("cinewave_profile_bios", JSON.stringify(profileBios));
+
+      if (supabaseClient && currentUser && currentUser.id) {
+        await upsertUserProfileToSupabase({
+          id: currentUser.id,
+          email: currentUser.email || "",
+          full_name: existing.name,
+          username: currentUser.username,
+          role: currentUser.role || "customer",
+          bio: existing.bio,
+          avatar_url: persistedAvatarUrl,
+          website: existing.website,
+          location: existing.location,
+          category: existing.category
+        });
+      }
+
       renderIGProfileView();
       renderUserNav();
       renderSocialAll();
@@ -3400,7 +3821,7 @@
       }
     }
 
-    function saveProfileBio(e) {
+    async function saveProfileBio(e) {
       e.preventDefault();
       const handle = dispHandle(activeProfileHandle || getDefaultProfileHandle());
       if (!isOwnProfile(handle)) {
@@ -3415,10 +3836,20 @@
       const website = document.getElementById("igBioLinkInput").value.trim();
       const bio = document.getElementById("igBioTextarea").value.trim();
       const urlVal = document.getElementById("igEditAvatarUrl").value.trim();
+      const fileInput = document.getElementById("igEditAvatarFile");
 
       let finalAvatar = existing.avatarUrl || "";
       if (stagedAvatarDataUrl === "") {
         finalAvatar = "";
+      } else if (fileInput && fileInput.files && fileInput.files[0]) {
+        finalAvatar = stagedAvatarDataUrl || (await readImageAsDataURL(fileInput.files[0]));
+        if (supabaseClient && currentUser && currentUser.id) {
+          try {
+            finalAvatar = await uploadFileToSupabaseStorage(fileInput.files[0], "avatars");
+          } catch (err) {
+            console.warn("Avatar cloud upload fallback:", err);
+          }
+        }
       } else if (stagedAvatarDataUrl) {
         finalAvatar = stagedAvatarDataUrl;
       } else if (urlVal) {
@@ -3436,6 +3867,22 @@
         if (uIdx > -1) {
           usersList[uIdx].name = name;
           localStorage.setItem("cinewave_registered_users", JSON.stringify(usersList));
+        }
+
+        // Persist profile updates to Supabase public.profiles
+        if (supabaseClient && currentUser.id) {
+          await upsertUserProfileToSupabase({
+            id: currentUser.id,
+            email: currentUser.email || "",
+            full_name: name,
+            username: currentUser.username,
+            role: currentUser.role || "customer",
+            bio,
+            avatar_url: finalAvatar,
+            website,
+            location,
+            category
+          });
         }
       }
 
